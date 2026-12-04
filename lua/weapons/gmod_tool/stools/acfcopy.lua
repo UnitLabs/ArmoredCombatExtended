@@ -2,7 +2,7 @@
 local cat = ((ACF.CustomToolCategory and ACF.CustomToolCategory:GetBool()) and "ACF" or "Construction");
 
 TOOL.Category		= cat
-TOOL.Name			= "#tool.acfcopy.name";
+TOOL.Name			= "#tool.acecopy.name";
 TOOL.Author		= "looter";
 TOOL.Command		= nil;
 TOOL.ConfigName		= "";
@@ -86,7 +86,7 @@ function TOOL:RightClick( trace )
 
 		self.GearboxCopyData = ArgsTable;
 
-		ACF_SendNotify( pl, true, "#tool.acfcopy.gearbox" );
+		ACF_SendNotify( pl, true, "#tool.acecopy.gearbox" );
 
 	end
 
@@ -119,7 +119,7 @@ function TOOL:RightClick( trace )
 
 		self.AmmoCopyData = ArgsTable;
 
-		ACF_SendNotify( pl, true, "#tool.acfcopy.ammo" );
+		ACF_SendNotify( pl, true, "#tool.acecopy.ammo" );
 
 	end
 

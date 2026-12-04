@@ -2,7 +2,7 @@
 local cat = ((ACF.CustomToolCategory and ACF.CustomToolCategory:GetBool()) and "ACF" or "Construction");
 
 TOOL.Category	= cat
-TOOL.Name	= "#tool.acfarmorprop.name"
+TOOL.Name	= "#tool.acearmorprop.name"
 TOOL.Command	= nil
 TOOL.ConfigName = ""
 
@@ -308,11 +308,11 @@ if CLIENT then
 			ArmorPanelText( "ComboTitle", ToolPanel.panel, MaterialData.name , "DermaDefaultBold" )
 			ArmorPanelText( "ComboDesc" , ToolPanel.panel, MaterialData.desc .. "\n" )
 
-			ArmorPanelText( "ComboCurve", ToolPanel.panel, getPhrase("tool.acfarmorprop.curve") .. ": " .. MaterialData.curve )
-			ArmorPanelText( "ComboMass" , ToolPanel.panel, getPhrase("tool.acfarmorprop.mass") .. ": " .. MaterialData.massMod .. "x RHA" )
-			ArmorPanelText( "ComboKE"	, ToolPanel.panel, getPhrase("tool.acfarmorprop.keprot") .. ": " .. MaterialData.effectiveness .. "x RHA" )
-			ArmorPanelText( "ComboCHE"  , ToolPanel.panel, getPhrase("tool.acfarmorprop.chemprot") .. ": " .. (MaterialData.HEATeffectiveness or MaterialData.effectiveness) .. "x RHA" )
-			ArmorPanelText( "ComboYear" , ToolPanel.panel, getPhrase("tool.acfarmorprop.year") .. ": " .. (MaterialData.year or "unknown") )
+			ArmorPanelText( "ComboCurve", ToolPanel.panel, getPhrase("tool.acearmorprop.curve") .. ": " .. MaterialData.curve )
+			ArmorPanelText( "ComboMass" , ToolPanel.panel, getPhrase("tool.acearmorprop.mass") .. ": " .. MaterialData.massMod .. "x RHA" )
+			ArmorPanelText( "ComboKE"	, ToolPanel.panel, getPhrase("tool.acearmorprop.keprot") .. ": " .. MaterialData.effectiveness .. "x RHA" )
+			ArmorPanelText( "ComboCHE"  , ToolPanel.panel, getPhrase("tool.acearmorprop.chemprot") .. ": " .. (MaterialData.HEATeffectiveness or MaterialData.effectiveness) .. "x RHA" )
+			ArmorPanelText( "ComboYear" , ToolPanel.panel, getPhrase("tool.acearmorprop.year") .. ": " .. (MaterialData.year or "unknown") )
 
 			function ToolPanel.ComboMat:OnSelect(self, _, value )
 
@@ -332,11 +332,11 @@ if CLIENT then
 
 		panel:AddItem( Presets )
 
-		panel:NumSlider( "#tool.acfarmorprop.thickness", "acfarmorprop_thickness", 1, 5000 )
-		panel:ControlHelp( "#tool.acfarmorprop.thicknessdesc" )
+		panel:NumSlider( "#tool.acearmorprop.thickness", "acfarmorprop_thickness", 1, 5000 )
+		panel:ControlHelp( "#tool.acearmorprop.thicknessdesc" )
 
-		panel:NumSlider( "#tool.acfarmorprop.ductility", "acfarmorprop_ductility", -80, 80 )
-		panel:ControlHelp( "#tool.acfarmorprop.ductilitydesc" )
+		panel:NumSlider( "#tool.acearmorprop.ductility", "acfarmorprop_ductility", -80, 80 )
+		panel:ControlHelp( "#tool.acearmorprop.ductilitydesc" )
 
 		MaterialTable(panel)
 
@@ -415,11 +415,11 @@ if CLIENT then
 				ArmorPanelText( "ComboTitle", ToolPanel.panel, MatData.name , "DermaDefaultBold" )
 				ArmorPanelText( "ComboDesc" , ToolPanel.panel, MatData.desc .. "\n" )
 
-				ArmorPanelText( "ComboCurve", ToolPanel.panel, getPhrase("tool.acfarmorprop.curve") .. ": " .. MatData.curve )
-				ArmorPanelText( "ComboMass" , ToolPanel.panel, getPhrase("tool.acfarmorprop.mass_scale") .. ": " .. MatData.massMod .. "x RHA")
-				ArmorPanelText( "ComboKE"	, ToolPanel.panel, getPhrase("tool.acfarmorprop.keprot") .. " : " .. MatData.effectiveness .. "x RHA" )
-				ArmorPanelText( "ComboCHE"  , ToolPanel.panel, getPhrase("tool.acfarmorprop.chemprot") .. ": " .. (MatData.HEATeffectiveness or MatData.effectiveness) .. "x RHA" )
-				ArmorPanelText( "ComboYear" , ToolPanel.panel, getPhrase("tool.acfarmorprop.year") .. ": " .. (MatData.year or "unknown") )
+				ArmorPanelText( "ComboCurve", ToolPanel.panel, getPhrase("tool.acearmorprop.curve") .. ": " .. MatData.curve )
+				ArmorPanelText( "ComboMass" , ToolPanel.panel, getPhrase("tool.acearmorprop.mass_scale") .. ": " .. MatData.massMod .. "x RHA")
+				ArmorPanelText( "ComboKE"	, ToolPanel.panel, getPhrase("tool.acearmorprop.keprot") .. " : " .. MatData.effectiveness .. "x RHA" )
+				ArmorPanelText( "ComboCHE"  , ToolPanel.panel, getPhrase("tool.acearmorprop.chemprot") .. ": " .. (MatData.HEATeffectiveness or MatData.effectiveness) .. "x RHA" )
+				ArmorPanelText( "ComboYear" , ToolPanel.panel, getPhrase("tool.acearmorprop.year") .. ": " .. (MatData.year or "unknown") )
 
 			end
 	end, "acfarmorprop_material")
@@ -530,17 +530,17 @@ if CLIENT then
 
 	end)
 
-	local overlayTextFormat = getPhrase("tool.acfarmorprop.current") .. ":\n" ..
-		getPhrase("tool.acfarmorprop.mass") .. ": %s\n" ..
-		getPhrase("tool.acfarmorprop.armor") .. ": %s\n" ..
-		getPhrase("tool.acfarmorprop.health") .. ": %s\n" ..
-		getPhrase("tool.acfarmorprop.material") .. ": %s\n" ..
-		getPhrase("tool.acfarmorprop.after") .. ":\n" ..
-		getPhrase("tool.acfarmorprop.mass") .. ": %s\n" ..
-		getPhrase("tool.acfarmorprop.armor") .. ": %s\n" ..
-		getPhrase("tool.acfarmorprop.health") .. ": %s\n" ..
-		getPhrase("tool.acfarmorprop.material") .. ": %s\n\n" ..
-		getPhrase("tool.acfarmorprop.acepoints") .. ": %s"
+	local overlayTextFormat = getPhrase("tool.acearmorprop.current") .. ":\n" ..
+		getPhrase("tool.acearmorprop.mass") .. ": %s\n" ..
+		getPhrase("tool.acearmorprop.armor") .. ": %s\n" ..
+		getPhrase("tool.acearmorprop.health") .. ": %s\n" ..
+		getPhrase("tool.acearmorprop.material") .. ": %s\n" ..
+		getPhrase("tool.acearmorprop.after") .. ":\n" ..
+		getPhrase("tool.acearmorprop.mass") .. ": %s\n" ..
+		getPhrase("tool.acearmorprop.armor") .. ": %s\n" ..
+		getPhrase("tool.acearmorprop.health") .. ": %s\n" ..
+		getPhrase("tool.acearmorprop.material") .. ": %s\n\n" ..
+		getPhrase("tool.acearmorprop.acepoints") .. ": %s"
 
 	function TOOL:DrawHUD()
 
@@ -599,7 +599,7 @@ if CLIENT then
 			surface.SetFont( "Torchfont" )
 
 			-- header
-			draw.SimpleTextOutlined( "#tool.acfarmorprop.armorinfo", "Torchfont", 128, 30, Color( 224, 224, 255, 255 ), TEXT_ALIGN_CENTER, TEXT_ALIGN_CENTER, 4, color_black )
+			draw.SimpleTextOutlined( "#tool.acearmorprop.armorinfo", "Torchfont", 128, 30, Color( 224, 224, 255, 255 ), TEXT_ALIGN_CENTER, TEXT_ALIGN_CENTER, 4, color_black )
 
 			-- armor bar
 			draw.RoundedBox( 6, 10, 83, 236, 64, Color( 200, 200, 200, 255 ) )
@@ -607,7 +607,7 @@ if CLIENT then
 				draw.RoundedBox( 6, 15, 88, Armour / MaxArmour * 226, 54, Color( 0, 0, 200, 255 ) )
 			end
 
-			draw.SimpleTextOutlined( "#tool.acfarmorprop.armor", "Torchfont", 128, 100, Color( 224, 224, 255, 255 ), TEXT_ALIGN_CENTER, TEXT_ALIGN_CENTER, 4, color_black )
+			draw.SimpleTextOutlined( "#tool.acearmorprop.armor", "Torchfont", 128, 100, Color( 224, 224, 255, 255 ), TEXT_ALIGN_CENTER, TEXT_ALIGN_CENTER, 4, color_black )
 			draw.SimpleTextOutlined( ArmourTxt, "Torchfont", 128, 130, Color( 224, 224, 255, 255 ), TEXT_ALIGN_CENTER, TEXT_ALIGN_CENTER, 4, color_black )
 
 			-- health bar
@@ -616,7 +616,7 @@ if CLIENT then
 				draw.RoundedBox( 6, 15, 188, Health / MaxHealth * 226, 54, Color( 200, 0, 0, 255 ) )
 			end
 
-			draw.SimpleTextOutlined( "#tool.acfarmorprop.health", "Torchfont", 128, 200, Color( 224, 224, 255, 255 ), TEXT_ALIGN_CENTER, TEXT_ALIGN_CENTER, 4, color_black )
+			draw.SimpleTextOutlined( "#tool.acearmorprop.health", "Torchfont", 128, 200, Color( 224, 224, 255, 255 ), TEXT_ALIGN_CENTER, TEXT_ALIGN_CENTER, 4, color_black )
 			draw.SimpleTextOutlined( HealthTxt, "Torchfont", 128, 230, Color( 224, 224, 255, 255 ), TEXT_ALIGN_CENTER, TEXT_ALIGN_CENTER, 4, color_black )
 		cam.End2D()
 

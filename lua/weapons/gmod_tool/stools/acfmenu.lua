@@ -2,7 +2,7 @@
 local cat = ((ACF.CustomToolCategory and ACF.CustomToolCategory:GetBool()) and "ACF" or "Construction");
 
 TOOL.Category		= cat
-TOOL.Name			= "#tool.acfmenu.name"
+TOOL.Name			= "#tool.acemenu.name"
 TOOL.Command		= nil
 TOOL.ConfigName		= ""
 
@@ -101,7 +101,7 @@ function TOOL:LeftClick( trace )
 		else
 			-- Using the Duplicator entity register to find the right factory function
 			local Ent = DupeClass.Func( ply, unpack( ArgTable ) ) --aka function like MakeACF_Ammo
-			if not IsValid(Ent) then ACF_SendNotify(ply, false, "#tool.acfmenu.creationfailed") return false end
+			if not IsValid(Ent) then ACF_SendNotify(ply, false, "#tool.acemenu.creationfailed") return false end
 
 			Ent:Activate()
 			Ent:DropToFloor()

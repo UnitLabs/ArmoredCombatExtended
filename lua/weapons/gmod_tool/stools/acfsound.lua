@@ -4,7 +4,7 @@ ACF = ACF or {}
 local cat = ((ACF.CustomToolCategory and ACF.CustomToolCategory:GetBool()) and "ACF" or "Construction");
 
 TOOL.Category		= cat
-TOOL.Name			= "#tool.acfsound.name"
+TOOL.Name			= "#tool.acesound.name"
 TOOL.Command		= nil
 TOOL.ConfigName		= ""
 
@@ -225,7 +225,7 @@ local function IsReallyValid(trace, ply)
 
 	local class = trace.Entity:GetClass()
 	if not ACF.SoundToolSupport[class] then
-		ACF_SendNotify( ply, false, "#tool.acfsound.unsupported" )
+		ACF_SendNotify( ply, false, "#tool.acesound.unsupported" )
 
 		return false
 	end
@@ -283,7 +283,7 @@ if CLIENT then
 	function TOOL.BuildCPanel(panel)
 		local wide = panel:GetWide()
 
-		panel:Help( "#tool.acfsound.info" )
+		panel:Help( "#tool.acesound.info" )
 
 		local SoundNameText = vgui.Create("DTextEntry", ValuePanel)
 		SoundNameText:SetText("")
@@ -296,7 +296,7 @@ if CLIENT then
 		panel:AddItem(SoundNameText)
 
 		local SoundBrowserButton = vgui.Create("DButton")
-		SoundBrowserButton:SetText("#tool.acfsound.openbrowser")
+		SoundBrowserButton:SetText("#tool.acesound.openbrowser")
 		SoundBrowserButton:SetWide(wide)
 		SoundBrowserButton:SetTall(20)
 		SoundBrowserButton:SetVisible(true)
@@ -314,7 +314,7 @@ if CLIENT then
 		local SoundPreWide = SoundPre:GetWide()
 
 		local SoundPrePlay = vgui.Create("DButton", SoundPre)
-		SoundPrePlay:SetText("#tool.acfsound.play")
+		SoundPrePlay:SetText("#tool.acesound.play")
 		SoundPrePlay:SetWide(SoundPreWide / 2)
 		SoundPrePlay:SetPos(0, 0)
 		SoundPrePlay:SetTall(20)
@@ -325,7 +325,7 @@ if CLIENT then
 		end
 
 		local SoundPreStop = vgui.Create("DButton", SoundPre)
-		SoundPreStop:SetText("#tool.acfsound.stop")
+		SoundPreStop:SetText("#tool.acesound.stop")
 		SoundPreStop:SetWide(SoundPreWide / 2)
 		SoundPreStop:SetPos(SoundPreWide / 2, 0)
 		SoundPreStop:SetTall(20)
@@ -344,7 +344,7 @@ if CLIENT then
 		end
 
 		local CopyButton = vgui.Create("DButton")
-		CopyButton:SetText("#tool.acfsound.copy")
+		CopyButton:SetText("#tool.acesound.copy")
 		CopyButton:SetWide(wide)
 		CopyButton:SetTall(20)
 		CopyButton:SetIcon( "icon16/page_copy.png" )
@@ -355,7 +355,7 @@ if CLIENT then
 		panel:AddItem(CopyButton)
 
 		local ClearButton = vgui.Create("DButton")
-		ClearButton:SetText("#tool.acfsound.clear")
+		ClearButton:SetText("#tool.acesound.clear")
 		ClearButton:SetWide(wide)
 		ClearButton:SetTall(20)
 		ClearButton:SetIcon( "icon16/cancel.png" )
@@ -366,8 +366,8 @@ if CLIENT then
 		end
 		panel:AddItem(ClearButton)
 
-		panel:NumSlider( "#tool.acfsound.pitch", "acfsound_pitch", 10, 255, 0 )
-		panel:ControlHelp( "#tool.acfsound.pitchdesc" )
+		panel:NumSlider( "#tool.acesound.pitch", "acfsound_pitch", 10, 255, 0 )
+		panel:ControlHelp( "#tool.acesound.pitchdesc" )
 	end
 
 	--[[
